@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>$EGG</title>
+  <style>
+    :root {
+      --ticker-speed: 12s; /* adjust to make the ticker faster/slower */
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      background: #fff; /* keep it clean */
+      color: #000;      /* black text as requested */
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+    }
+
+    .egg-wrap {
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      perspective: 1200px;
+    }
+
+    .egg3d {
+      width: min(60vmin, 480px);
+      aspect-ratio: 3 / 4;
+      position: relative;
+      transform-style: preserve-3d;
+      animation: spin 6s linear infinite;
+      border-radius: 50% 50% 45% 45% / 60% 60% 40% 40%;
+      background:
+        radial-gradient(120% 100% at 50% 50%, rgba(0,0,0,0.20) 0%, rgba(0,0,0,0.10) 35%, rgba(0,0,0,0.06) 60%, rgba(0,0,0,0.00) 70%),
+        linear-gradient(180deg, #9b6a3a 0%, #8a5b2f 60%, #7a4f29 100%);
+      box-shadow:
+        inset 0 10px 20px rgba(255,255,255,0.20),
+        inset 0 -20px 30px rgba(0,0,0,0.25),
+        0 20px 60px rgba(0,0,0,0.25);
+    }
+
+    .egg3d::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      backface-visibility: hidden;
+      background:
+        radial-gradient(40% 60% at 35% 45%, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.05) 45%, rgba(255,255,255,0.00) 60%),
+        radial-gradient(20% 40% at 40% 35%, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0.00) 60%);
+      filter: blur(0.2px);
+      transform: translateZ(1px);
+    }
+
+    .egg3d::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background:
+        radial-gradient(80% 90% at 70% 50%, rgba(255,220,180,0.12) 0%, rgba(255,220,180,0.00) 70%);
+      transform: translateZ(-1px) rotateY(180deg);
+      backface-visibility: hidden;
+      mix-blend-mode: screen;
+    }
+
+    @keyframes spin {
+      0%   { transform: rotateY(0deg) rotateX(0deg); }
+      50%  { transform: rotateY(180deg) rotateX(2deg); }
+      100% { transform: rotateY(360deg) rotateX(0deg); }
+    }
+
+    .ticker {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      height: 48px;
+      overflow: hidden;
+      border-top: 1px solid #000;
+      background: #fff;
+    }
+    .ticker__track {
+      display: flex;
+      width: max-content;
+      align-items: center;
+      gap: 3rem;
+      padding-left: 100%;
+      animation: slide var(--ticker-speed) linear infinite;
+    }
+    .ticker__item {
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      line-height: 48px;
+    }
+
+    @keyframes slide {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ticker__track { animation: none; padding-left: 0; }
+      .egg3d { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="egg-wrap">
+    <div class="egg3d" aria-label="Spinning 3D brown egg"></div>
+  </div>
+
+  <div class="ticker" aria-label="Ticker">
+    <div class="ticker__track" aria-hidden="true">
+      <div class="ticker__item">$EGG</div>
+      <div class="ticker__item">$EGG</div>
+      <div class="ticker__item">$EGG</div>
+      <div class="ticker__item">$EGG</div>
+      <div class="ticker__item">$EGG</div>
+      <div class="ticker__item">$EGG</div>
+      <div class="ticker__item">$EGG</div>
+      <div class="ticker__item">$EGG</div>
+      <div class="ticker__item">$EGG</div>
+      <div class="ticker__item">$EGG</div>
+      <div class="ticker__item">$EGG</div>
+      <div class="ticker__item">$EGG</div>
+    </div>
+  </div>
+</body>
+</html>
